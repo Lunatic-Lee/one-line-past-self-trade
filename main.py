@@ -17,6 +17,9 @@ def main() -> None:
             f"ENTRY is {len(ENTRY)} characters, over the {MAX_LENGTH} limit."
         )
 
+    if "\n" in ENTRY or "\r" in ENTRY:
+        raise SystemExit("ENTRY must be a single line (no newline characters).")
+
     import os
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
